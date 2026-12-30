@@ -5,57 +5,145 @@
 {% block content %}
 
 <section class="hero">
-    <div class="hero-inner">
-        <div class="hero-badge">Personal Finance Tracker</div>
-        <h1 class="hero-title">
-            Know where your<br>
-            <em>money goes</em>
-        </h1>
-        <p class="hero-subtitle">
-            Log expenses, understand your spending patterns,
-            and take control of your financial life —
-            one transaction at a time.
-        </p>
-        <div class="hero-actions">
-            <a href="{{ url_for('register') }}" class="btn-primary">Start tracking free</a>
-            <a href="{{ url_for('login') }}" class="btn-ghost">Sign in</a>
-        </div>
-    </div>
-    <div class="hero-visual">
-        <div class="mock-card">
-            <div class="mock-card-header">
-                <span class="mock-label">March 2026</span>
-                <span class="mock-total">₹12,450</span>
+    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="hero-shell">
+        <div class="hero-top">
+            <div class="hero-badge"><span class="hero-badge-icon">✦</span> THE INTELLIGENT EXPENSE TRACKER</div>
+            <h1 class="hero-title">
+                <span class="hero-title-line">Know where your</span>
+                <span class="hero-title-line hero-title-accent">money goes.</span>
+            </h1>
+            <p class="hero-subtitle">
+                Log expenses, understand your spending patterns, and take control of your financial life &mdash; one transaction at a time. Automated categorization, smart budgets, and effortless insights.
+            </p>
+            <div class="hero-actions">
+                <a href="{{ url_for('register') }}" class="hero-btn-primary">Start Tracking Free <span class="hero-btn-arrow">&rarr;</span></a>
+                <a href="#" class="hero-btn-secondary">See How It Works</a>
             </div>
-            <div class="mock-bars">
-                <div class="mock-bar-row">
-                    <span class="mock-cat">Bills</span>
-                    <div class="mock-bar-track">
-                        <div class="mock-bar" style="width: 72%"></div>
+            <p class="hero-social-proof">
+                <span class="hero-proof-avatars" aria-hidden="true">
+                    <span class="hero-avatar" style="background:#d7e6da;">A</span>
+                    <span class="hero-avatar" style="background:#eadcc6;">R</span>
+                    <span class="hero-avatar" style="background:#dbe5ee;">S</span>
+                </span>
+                <span>Trusted by <strong>50,000+</strong> users</span>
+                <span class="hero-proof-dot" aria-hidden="true"></span>
+                <span class="hero-proof-stars">&#9733;&#9733;&#9733;&#9733;&#9733; <strong>4.9</strong> rating</span>
+                <span class="hero-proof-dot" aria-hidden="true"></span>
+                <span>No credit card required</span>
+            </p>
+        </div>
+
+        <div class="hero-dashboard" aria-label="Spendly dashboard preview">
+            <div class="hero-float-tag hero-float-tag-left">
+                <span class="hero-float-tag-icon">&#9749;</span>
+                <span class="hero-float-tag-text"><span class="hero-float-tag-label">Recent Expense</span> Blue Tokai <span class="hero-float-tag-amount">&bull; ₹280</span></span>
+                <span class="hero-float-pill">Auto-categorized</span>
+            </div>
+
+            <div class="hero-bento">
+                <div class="hero-card hero-card-breakdown">
+                    <div class="hero-card-head">
+                        <div>
+                            <p class="hero-card-eyebrow">MARCH 2026</p>
+                            <p class="hero-card-title">Monthly Expense Breakdown</p>
+                        </div>
+                        <p class="hero-card-spent"><span class="hero-card-spent-amount">₹12,450</span> <span class="hero-card-spent-label">Spent</span></p>
                     </div>
-                    <span class="mock-amt">₹4,500</span>
-                </div>
-                <div class="mock-bar-row">
-                    <span class="mock-cat">Food</span>
-                    <div class="mock-bar-track">
-                        <div class="mock-bar mock-bar-2" style="width: 52%"></div>
+                    <div class="hero-budget-meta">
+                        <span>28% of ₹45,000 budget</span>
+                        <span class="hero-budget-meta-right">₹32,550 left</span>
                     </div>
-                    <span class="mock-amt">₹3,200</span>
-                </div>
-                <div class="mock-bar-row">
-                    <span class="mock-cat">Health</span>
-                    <div class="mock-bar-track">
-                        <div class="mock-bar mock-bar-3" style="width: 33%"></div>
+                    <div class="hero-budget-track">
+                        <div class="hero-budget-fill" style="width:28%;"></div>
                     </div>
-                    <span class="mock-amt">₹2,050</span>
-                </div>
-                <div class="mock-bar-row">
-                    <span class="mock-cat">Transport</span>
-                    <div class="mock-bar-track">
-                        <div class="mock-bar mock-bar-4" style="width: 28%"></div>
+                    <div class="hero-cat-list">
+                        <div class="hero-cat-row">
+                            <span class="hero-cat-icon" style="background:#EBF5EE;color:#1A4329;">&#128196;</span>
+                            <span class="hero-cat-name">Bills</span>
+                            <div class="hero-cat-track"><div class="hero-cat-fill" style="width:72%;background:#1A4329;"></div></div>
+                            <span class="hero-cat-amount">₹4,500</span>
+                        </div>
+                        <div class="hero-cat-row">
+                            <span class="hero-cat-icon" style="background:#FBF1E3;color:#C27D23;">&#127869;</span>
+                            <span class="hero-cat-name">Food</span>
+                            <div class="hero-cat-track"><div class="hero-cat-fill" style="width:52%;background:#C27D23;"></div></div>
+                            <span class="hero-cat-amount">₹3,200</span>
+                        </div>
+                        <div class="hero-cat-row">
+                            <span class="hero-cat-icon" style="background:#EDF3F8;color:#4F789E;">&#128153;</span>
+                            <span class="hero-cat-name">Health</span>
+                            <div class="hero-cat-track"><div class="hero-cat-fill" style="width:33%;background:#4F789E;"></div></div>
+                            <span class="hero-cat-amount">₹2,050</span>
+                        </div>
+                        <div class="hero-cat-row">
+                            <span class="hero-cat-icon" style="background:#F5F0F5;color:#846284;">&#128663;</span>
+                            <span class="hero-cat-name">Transport</span>
+                            <div class="hero-cat-track"><div class="hero-cat-fill" style="width:29%;background:#846284;"></div></div>
+                            <span class="hero-cat-amount">₹1,800</span>
+                        </div>
+                        <div class="hero-cat-row">
+                            <span class="hero-cat-icon" style="background:#FBF1F1;color:#C46969;">&#128717;</span>
+                            <span class="hero-cat-name">Shopping</span>
+                            <div class="hero-cat-track"><div class="hero-cat-fill" style="width:15%;background:#C46969;"></div></div>
+                            <span class="hero-cat-amount">₹900</span>
+                        </div>
                     </div>
-                    <span class="mock-amt">₹1,800</span>
                 </div>
+
+                <div class="hero-card hero-card-savings">
+                    <div class="hero-tip">
+                        <span class="hero-tip-icon">&#128161;</span>
+                        <span><strong>Tip:</strong> You're spending 12% less on dining this week</span>
+                    </div>
+                    <p class="hero-card-eyebrow">OVERVIEW</p>
+                    <p class="hero-card-title">Monthly Savings &amp; Budget</p>
+                    <div class="hero-savings-body">
+                        <div class="hero-donut-wrap">
+                            <svg class="hero-donut" viewBox="0 0 42 42" aria-hidden="true">
+                                <circle cx="21" cy="21" r="15.9155" fill="none" stroke="#F0EBE2" stroke-width="5.5"></circle>
+                                <circle cx="21" cy="21" r="15.9155" fill="none" stroke="#1A4329" stroke-width="5.5" stroke-dasharray="42 58" stroke-dashoffset="25" stroke-linecap="butt"></circle>
+                                <circle cx="21" cy="21" r="15.9155" fill="none" stroke="#C27D23" stroke-width="5.5" stroke-dasharray="28 72" stroke-dashoffset="-17" stroke-linecap="butt"></circle>
+                                <circle cx="21" cy="21" r="15.9155" fill="none" stroke="#D8D2C6" stroke-width="5.5" stroke-dasharray="30 70" stroke-dashoffset="-45" stroke-linecap="butt"></circle>
+                            </svg>
+                            <div class="hero-donut-center">
+                                <span class="hero-donut-value">30%</span>
+                                <span class="hero-donut-label">Saved</span>
+                            </div>
+                        </div>
+                        <div class="hero-legend">
+                            <div class="hero-legend-row"><span class="hero-legend-dot" style="background:#1A4329;"></span><span class="hero-legend-name">Essentials</span><span class="hero-legend-val">42%</span></div>
+                            <div class="hero-legend-row"><span class="hero-legend-dot" style="background:#C27D23;"></span><span class="hero-legend-name">Discretionary</span><span class="hero-legend-val">28%</span></div>
+                            <div class="hero-legend-row"><span class="hero-legend-dot" style="background:#D8D2C6;"></span><span class="hero-legend-name">Saved</span><span class="hero-legend-val">30%</span></div>
+                        </div>
+                    </div>
+                    <div class="hero-savings-stat">
+                        <span class="hero-savings-stat-value">+₹18,200</span>
+                        <span class="hero-savings-stat-label">Saved this month</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-float-card hero-float-card-right">
+                <div class="hero-float-card-top">
+                    <div>
+                        <p class="hero-float-card-label">Balance</p>
+                        <p class="hero-float-card-value">₹32,550</p>
+                    </div>
+                    <span class="hero-float-growth">&#8599; 14%</span>
+                </div>
+                <p class="hero-float-card-sub">vs last month</p>
+                <svg class="hero-sparkline" viewBox="0 0 160 48" preserveAspectRatio="none" aria-hidden="true">
+                    <defs>
+                        <linearGradient id="sparkFill" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#1A4329" stop-opacity="0.22"/>
+                            <stop offset="100%" stop-color="#1A4329" stop-opacity="0"/>
+                        </linearGradient>
+                    </defs>
+                    <path d="M0,40 C20,38 25,30 40,28 C55,26 60,34 75,24 C90,14 95,20 110,14 C125,8 135,16 160,4 L160,48 L0,48 Z" fill="url(#sparkFill)"></path>
+                    <path d="M0,40 C20,38 25,30 40,28 C55,26 60,34 75,24 C90,14 95,20 110,14 C125,8 135,16 160,4" fill="none" stroke="#1A4329" stroke-width="2.5" stroke-linecap="round"></path>
+                    <circle cx="160" cy="4" r="3" fill="#1A4329"></circle>
+                </svg>
             </div>
         </div>
     </div>
