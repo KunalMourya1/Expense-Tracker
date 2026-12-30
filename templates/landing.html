@@ -2,6 +2,61 @@
 
 {% block title %}Spendly — Track Every Rupee{% endblock %}
 
+{% block head %}
+<style>
+    .how-modal {
+        display: none;
+        position: fixed;
+        inset: 0;
+        z-index: 1000;
+        align-items: center;
+        justify-content: center;
+        padding: 1.5rem;
+    }
+    .how-modal.is-open { display: flex; }
+    .how-modal-backdrop {
+        position: absolute;
+        inset: 0;
+        background: rgba(15, 15, 15, 0.6);
+    }
+    .how-modal-dialog {
+        position: relative;
+        width: min(900px, 100%);
+        background: #111;
+        border-radius: 12px;
+        box-shadow: 0 20px 60px rgba(0,0,0,0.35);
+        overflow: hidden;
+    }
+    .how-modal-close {
+        position: absolute;
+        top: 0.5rem;
+        right: 0.75rem;
+        z-index: 2;
+        background: transparent;
+        border: none;
+        color: #fff;
+        font-size: 2rem;
+        line-height: 1;
+        cursor: pointer;
+        padding: 0.25rem;
+    }
+    .how-modal-close:hover { opacity: 0.8; }
+    .how-modal-video {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        background: #000;
+    }
+    .how-modal-video iframe {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        border: 0;
+    }
+</style>
+{% endblock %}
+
 {% block content %}
 
 <section class="hero">
@@ -18,7 +73,7 @@
             </p>
             <div class="hero-actions">
                 <a href="{{ url_for('register') }}" class="hero-btn-primary">Start Tracking Free <span class="hero-btn-arrow">&rarr;</span></a>
-                <a href="#" class="hero-btn-secondary">See How It Works</a>
+                <a href="#" class="hero-btn-secondary" id="see-how-it-works-btn">See how it works</a>
             </div>
             <p class="hero-social-proof">
                 <span class="hero-proof-avatars" aria-hidden="true">
@@ -149,6 +204,16 @@
     </div>
 </section>
 
+<div class="how-modal" id="how-it-works-modal" aria-hidden="true">
+    <div class="how-modal-backdrop" id="how-it-works-backdrop"></div>
+    <div class="how-modal-dialog" role="dialog" aria-modal="true" aria-label="How Spendly works">
+        <button type="button" class="how-modal-close" id="how-it-works-close" aria-label="Close video">&times;</button>
+        <div class="how-modal-video">
+            <iframe id="how-it-works-iframe" src="" data-src="https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1&rel=0" title="How Spendly works" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+    </div>
+</div>
+
 <section class="features">
     <div class="features-inner">
         <div class="feature-card">
@@ -177,4 +242,37 @@
     </div>
 </section>
 
+{% endblock %}
+
+{% block scripts %}
+<script>
+    (function () {
+        var btn = document.getElementById('see-how-it-works-btn');
+        var modal = document.getElementById('how-it-works-modal');
+        var backdrop = document.getElementById('how-it-works-backdrop');
+        var closeBtn = document.getElementById('how-it-works-close');
+        var iframe = document.getElementById('how-it-works-iframe');
+        if (!btn || !modal || !backdrop || !closeBtn || !iframe) return;
+
+        function openModal(e) {
+            e.preventDefault();
+            iframe.src = iframe.getAttribute('data-src');
+            modal.classList.add('is-open');
+            modal.setAttribute('aria-hidden', 'false');
+        }
+
+        function closeModal() {
+            modal.classList.remove('is-open');
+            modal.setAttribute('aria-hidden', 'true');
+            iframe.src = '';
+        }
+
+        btn.addEventListener('click', openModal);
+        closeBtn.addEventListener('click', closeModal);
+        backdrop.addEventListener('click', closeModal);
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && modal.classList.contains('is-open')) closeModal();
+        });
+    })();
+</script>
 {% endblock %}
