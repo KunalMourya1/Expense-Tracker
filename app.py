@@ -2,10 +2,14 @@ import os
 import sqlite3
 from flask import Flask, render_template, request, redirect, url_for, session, g, flash
 from werkzeug.security import generate_password_hash, check_password_hash
-from database.db import get_db
+from database.db import get_db, init_db, seed_db
 
 app = Flask(__name__)
 app.secret_key = os.urandom(24)
+
+with app.app_context():
+    init_db()
+    seed_db()
 
 # ------------------------------------------------------------------ #
 # Routes                                                              #
@@ -41,7 +45,7 @@ def register():
         password = generate_password_hash(request.form["password"])
 
         try:
-            g.db.execute("INSERT INTO users (name, email, password) VALUES (?, ?, ?)", (name, email, password))
+            g.db.execute("INSERT INTO users (name, email, password_hash) VALUES (?, ?, ?)", (name, email, password))
             g.db.commit()
             return redirect(url_for("login"))
         except sqlite3.IntegrityError:
@@ -57,7 +61,7 @@ def login():
 
         user = g.db.execute("SELECT * FROM users WHERE email = ?", (email,)).fetchone()
 
-        if user and check_password_hash(user["password"], password):
+        if user and check_password_hash(user["password_hash"], password):
             session["user_id"] = user["id"]
             return redirect(url_for("profile"))
 
